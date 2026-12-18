@@ -1,3 +1,4 @@
+import { useClientSettings } from "../../hooks/useSettings";
 import { useProjectRoom } from "./projectRooms";
 import { savedLinks, storeLink, type SavedLink } from "./roomRelay";
 import { RenderBadge } from "./RenderJobs";
@@ -75,6 +76,10 @@ export function MultiplayerRoom({
   const [failed, setFailed] = useState(false);
   const [offline, setOffline] = useState(false);
 
+  const defaultName = useClientSettings((s) => s.multiplayerName);
+  const defaultStun = useClientSettings((s) => s.multiplayerStun);
+  const defaultViewer = useClientSettings((s) => s.multiplayerViewer);
+  const defaultRelay = useClientSettings((s) => s.multiplayerRelay);
   const fallback = useId();
   const session = useProjectRoom(projectKey ?? fallback);
   const [links, setLinks] = useState<readonly SavedLink[]>([]);
@@ -120,7 +125,7 @@ export function MultiplayerRoom({
     setInvalid(false);
     setFailed(false);
     try {
-      await session.start(stun, invite, viewOnly);
+      await session.start(stun, invite, viewOnly, undefined, defaultName);
       setIncoming("");
     } catch {
       setInvalid(true);
@@ -210,6 +215,12 @@ export function MultiplayerRoom({
           aria-label={gt`Multiplayer`}
           onClick={() => {
             reloadLinks();
+            if (!state && !room) {
+              setStun(defaultStun);
+              setViewOnly(defaultViewer);
+              setRelay(defaultRelay);
+              setFolderAuthor(defaultName);
+            }
             setOpen(true);
           }}
         >
@@ -272,7 +283,7 @@ export function MultiplayerRoom({
                                   if (session.started) session.connection?.reconnect(link);
                                   else
                                     void session
-                                      .start(link.stun, undefined, link.viewer, link)
+                                      .start(link.stun, undefined, link.viewer, link, defaultName)
                                       .catch(() => setFailed(true));
                                 } catch {
                                   setFailed(true);

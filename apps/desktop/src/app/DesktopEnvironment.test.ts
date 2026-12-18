@@ -47,7 +47,7 @@ describe("DesktopEnvironment", () => {
         resourcesPath: "/install/resources",
       });
 
-      assert.equal(environment.displayName, "T-Infinity");
+      assert.equal(environment.displayName, "T3 Code Infinity (Multiplayer Fork)");
       assert.equal(environment.appUserModelId, "com.gorskiz.tinfinity");
       assert.equal(environment.stateDir, "/Users/alice/.t-infinity/userdata");
       assert.equal(environment.appDataDirectory, "/Users/alice/AppData/Roaming/T-Infinity");

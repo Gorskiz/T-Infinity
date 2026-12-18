@@ -38,6 +38,7 @@ export type SettingsPath =
   | "/settings/connections"
   | "/settings/access"
   | "/settings/secrets"
+  | "/settings/multiplayer"
   | "/settings/maintenance"
   | "/settings/labs"
   | "/settings/about"
@@ -121,6 +122,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/connections": msg("Environments"),
   "/settings/access": msg("Sharing & access"),
   "/settings/secrets": msg("Secrets"),
+  "/settings/multiplayer": msg("Multiplayer"),
   "/settings/maintenance": msg("Maintenance"),
   "/settings/labs": msg("Labs"),
   "/settings/about": msg("About"),
@@ -173,7 +175,12 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
   },
   {
     heading: msg("Connections"),
-    paths: ["/settings/connections", "/settings/access", "/settings/secrets"],
+    paths: [
+      "/settings/multiplayer",
+      "/settings/connections",
+      "/settings/access",
+      "/settings/secrets",
+    ],
   },
   {
     heading: msg("More"),
@@ -284,6 +291,20 @@ const SETTINGS_SEARCH_ITEMS = [
         "any local files uncommitted changes edited tracked files ignored env build output cleanup",
       ),
     ],
+  },
+  {
+    id: "multiplayer-defaults",
+    title: msg("Multiplayer"),
+    to: "/settings/multiplayer",
+    searchTerms: [msg("Display name"), msg("Viewer"), msg("Relay"), msg("Invite")],
+  },
+  {
+    id: "t-infinity-import",
+    title: msg("Import from T3 Code"),
+    to: "/settings/maintenance",
+    desktopOnly: true,
+    scope: "environment-defaults",
+    searchTerms: [msg("Continue in T-Infinity")],
   },
   {
     id: "storage-delete-now",
@@ -1752,6 +1773,7 @@ const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScop
   "/settings/secrets": null,
   "/settings/scheduled-tasks": null,
   "/settings/tools": null,
+  "/settings/multiplayer": null,
   "/settings/maintenance": null,
   "/settings/labs": null,
   "/settings/about": null,

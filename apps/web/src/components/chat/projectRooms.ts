@@ -422,10 +422,18 @@ export function useProjectRoom(key: string) {
         : data.waiting.length
           ? "connecting"
           : pending?.state;
-  async function start(stun: boolean, invite?: string, viewer = false, resume?: SavedLink) {
+  async function start(
+    stun: boolean,
+    invite?: string,
+    viewer = false,
+    resume?: SavedLink,
+    author = "",
+  ) {
     const certificate = await projectCertificate(key);
     if (rooms.get(key)?.snapshot().active) throw new Error("Already connected");
-    rooms.set(key, createSession(key, certificate, stun, invite, viewer, resume));
+    const next = createSession(key, certificate, stun, invite, viewer, resume);
+    rooms.set(key, next);
+    if (author) next.setAuthor(author);
     publish();
   }
   function leave() {

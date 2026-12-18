@@ -15,6 +15,7 @@ import * as ProviderSessionRuntime from "../persistence/ProviderSessionRuntime.t
 import * as TextGeneration from "../textGeneration/TextGeneration.ts";
 import * as ProviderAuthService from "../provider/ProviderAuthService.ts";
 import * as ProviderInstallationGate from "../provider/ProviderInstallationGate.ts";
+import * as T3Import from "../project/T3Import.ts";
 import * as AgentSessionImporter from "../project/AgentSessionImporter.ts";
 import * as AgentSessionScanner from "../project/AgentSessionScanner.ts";
 import * as ProjectService from "../project/ProjectService.ts";
@@ -443,6 +444,7 @@ export const layerProduction = Layer.mergeAll(
   layerCore,
   layerManagedProjectFoldersProvided,
   layerThreadLaunchProvided,
+  T3Import.layer.pipe(Layer.provide(Layer.merge(layerThreadImportProvided, layerProjectService))),
   layerThreadImportProvided,
   layerScheduledTaskProvided,
   layerWorkflowsProvided,

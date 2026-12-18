@@ -6,6 +6,11 @@ import {
 
 import { connectionAtomRuntime } from "../connection/runtime";
 
+export const importT3 = createEnvironmentRpcCommand(connectionAtomRuntime, {
+  label: "environment-data:t-infinity:import",
+  tag: WS_METHODS.t3Import,
+});
+
 export const agentSessionScan = createEnvironmentRpcQueryAtomFamily(connectionAtomRuntime, {
   label: "environment-data:agent-sessions:scan",
   tag: WS_METHODS.agentSessionsScan,

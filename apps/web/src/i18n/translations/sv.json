@@ -8438,7 +8438,11 @@
           [
             "term",
             "select",
-            { "cr": "ändringsbegäran", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "ändringsbegäran",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8447,7 +8451,11 @@
           [
             "term",
             "select",
-            { "cr": "ändringsbegäranden", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "ändringsbegäranden",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -13649,7 +13657,17 @@
   "ec4bf0bce12d6b9c": "Länkar...",
   "3e42814d5a07cf27": "Länka",
   "2fa87a620c5db1e0": "Länka pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " vill merga in i ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " vill merga in i ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Kunde inte spara underhållaråtkomst",
   "0132728080519974": [
     "Kunde inte kopiera länken till ",
@@ -15300,7 +15318,14 @@
   "90084d8fffa782d8": "Länkad av dig",
   "d7ed527e069220cf": "Skapad från den här tråden",
   "8f6d43742110dd63": "Länkad av agenten",
-  "a3d03da7c8b9912e": ["länkad", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "länkad",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Hittad i stacken",
   "edd5611a96a67013": "Avfärdad",
   "3d6039f3e56f6448": "Väntar på värdens status",
@@ -15332,10 +15357,24 @@
   "5f029a6440de2840": "Länkade objekt är inte tillgängliga",
   "f4c3f09d10b451b3": "Trådens miljö är inte tillgänglig.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " länkad"], "other": [["count"], " länkade"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " länkad"],
+        "other": [["count"], " länkade"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " öppen"], "other": [["count"], " öppna"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " öppen"],
+        "other": [["count"], " öppna"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Bevakar: agenten vaknar när kontrollerna är klara, någon kommenterar eller grenen får konflikter",
   "15a560968264b0ed": "Öppna",
@@ -16014,7 +16053,16 @@
   "e05df18a60c4310e": "Delad policy",
   "1a242d5421628927": "Styr om bakgrundsarbete får köras efter att ett prenumererat intervall har utlösts.",
   "77fdf9a4e5c0285d": "Uppdatera status för fjärrgrenar i bakgrunden.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "sekund", "other": "sekunder" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "sekund",
+        "other": "sekunder"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervall för leverantörshälsa",
   "bae66b38e31db722": "Uppdatera leverantörernas tillgänglighet, versioner och autentiseringsstatus. Uppdateringar av modellkatalogen följer leverantörens uppdateringskontroller.",
   "4105164e21ea3baf": "Strömövervakning av värd",
@@ -19251,7 +19299,6 @@
   "6c79046ad1a11f7d": "Återställ håll vaken medan agenter arbetar till standard",
   "a468efeb1dea3419": "Granska processer, resursanvändning och loggar i den här miljön.",
   "87cd79254ab0a7e9": "Granska processer, resursanvändning och loggar i en miljö i taget.",
-  "191fbce0f977ee6b": "App",
   "479399190a553894": "Organisation",
   "515276a96c03e6f4": [
     "Miljön hanteras av ",
@@ -19260,9 +19307,7 @@
   ],
   "f21837892a7c1322": "Se dina agenter, importera projekt och konfigurera din telefon.",
   "4caaafb5bd6e5556": "Juridiskt",
-  "3f03f3e80b3c8c28": "Hur vi hanterar dina data, inklusive de pseudonyma produktanvändningsdata som T3 Code samlar in.",
   "839480a750be0623": ["Hur vi hanterar dina data. ", ["telemetryOff"]],
-  "54519fa37a8ba2b2": "Meddelanden för beroenden, resurser och valfria verktyg som T3 Code använder.",
   "e39a57514be028e9": "Granska",
   "7c0512387c3a42ea": "Stable",
   "3476687eaa175b32": "Nightly",
@@ -20260,6 +20305,63 @@
   "a899361f5deb3476": "Alla lokala filer",
   "8c92f29a2b29adb5": "Ej committade ändringar",
   "deb572d6e83f3818": "Redigerade spårade filer",
+  "0f5237545c25b433": "T3 Code Infinity (Multiplayer Fork)",
+  "a2116bf6ad6d7a34": "T-Infinity är en inofficiell förgrening av T3 Code. Den är oberoende av T3 Tools, Inc., som varken underhåller eller stöder den.",
+  "3c80edf60d57c2f0": "Hantering av data, inklusive pseudonyma användningsdata som T3 Code Infinity samlar in.",
+  "e4af615916b91834": "Information om beroenden, resurser och valfria verktyg i T3 Code Infinity.",
+  "f70fc44cd3aec022": "T3 Code Infinity",
+  "06b7895c7e952caf": "(Multiplayer Fork)",
+  "b543bed3aa8ca234": "Det gick inte att läsa den lokala T3 Code-profilen.",
+  "aa7513003c70be03": ["Importerar ", ["_gt_1"], " av ", ["_gt_2"]],
+  "c6455dd5c68ae7fe": "Importen misslyckades",
+  "a868ed91f75c7c99": "Stoppad. ",
+  "31fc77569ed0032f": "Klar. ",
+  "03b2be8bb045116c": [
+    ["_gt_1"],
+    " nya, ",
+    ["_gt_2"],
+    " redan importerade, ",
+    ["_gt_3"],
+    " misslyckade."
+  ],
+  "73da402a59223645": "Importen stoppades. Försök igen för att hoppa över befintliga kopior.",
+  "0e95b259c43cb22a": "Importera från T3 Code",
+  "d56431bd49f79764": "Fortsätt i T-Infinity",
+  "c01cf385d5160a11": "Kopiera lokala samtal eller fortsätt ett privat i T-Infinity.",
+  "a61f175eb202a28b": "Sök efter projekt eller samtal eller klistra in ett tråd-ID",
+  "e13a09ae6b8329e5": "Sök i T3 Code",
+  "1e66ad197160d303": "Välj träffar",
+  "9f93ec7504919668": [["_gt_1"], " samtal"],
+  "325d1907d63b9de9": ["Projekt (", ["_gt_1"], ")"],
+  "512c0fd8ae5f4b68": "Arkiverad",
+  "a44fe4b8ccc158e0": ["Importera markerade (", ["_gt_1"], ")"],
+  "4afbfb5af2bf4f15": "Importera inställningar",
+  "18d52101b188bd2c": "Granska import",
+  "117f0bb9fad08302": "Kopierar färdiga textmeddelanden från användaren och assistenten en gång. Båda apparna använder samma filer. Trådar öppnas i projektroten utan arbetskopior, bilagor, inloggningsuppgifter eller aktiva agenter. Befintliga kopior ändras inte.",
+  "89d35f96068fbc93": "Rensa markering",
+  "5259aa3637fadf1b": "Välj med chattar",
+  "3c7c968f2a1b219c": "Fortsätt i T-Infinity",
+  "58a56cb3f0905132": "Visa fler",
+  "9d3d5603d24d5f78": "Chatt, sidofält, webbläsare, röst och allmänna inställningar",
+  "6297a67062d6309b": "Standardmodeller, favoriter och trådinställningar",
+  "3990d38bc6050d4d": "Ersätt visningsinställningar",
+  "9735b071646f1423": "Lägg till temapaletter",
+  "4b1907bc361c8b2d": "Slå ihop kortkommandon",
+  "0892d5f3c3362117": "Läser lokala projekt…",
+  "e745e4749cd449ed": "Stoppa efter aktuellt objekt",
+  "516d7b82d1b587a9": "Importera från T3 Code",
+  "6019b493a411c1ca": "Ange en ws://- eller wss://-adress utan sökväg, inloggningsuppgifter eller fråga.",
+  "de2303b08c7ecc3c": "Det gick inte att spara flerspelarinställningarna.",
+  "4b4d6e840e7a1bd4": "Standardvärden för nya rum på enheten. Befintliga anslutningar behåller sina behörigheter. Varje deltagare använder sitt eget agentkonto.",
+  "5fff7b40a871c787": "Visas i delade samtal. Kan ändras i varje rum.",
+  "0032ea5c23c22ce8": "Relä för återanslutning",
+  "38d9bfe6200e367b": "Fyller i reläadressen när du sparar en anslutning. Varje anslutning kräver ditt godkännande.",
+  "58ebddf2e0d25bac": "Börja som åskådare",
+  "8481c93d6a8534af": "Välj läsbehörighet som standard när en inbjudan skapas eller godtas.",
+  "8500d9252a913cd7": "Fråga Googles STUN-server om din offentliga adress vid anslutning. Låt vara avstängt i lokala nätverk.",
+  "6b268e06ed44479c": "Relä",
+  "50f0f4864a97ecf6": "Bjud in",
+  "318ff2484adf4f6a": "Startsida · T3 Code Infinity (Multiplayer Fork)",
   "d359c0e820b71a1f": "Slutpunkt för spårningar",
   "e3c9ceb7fbf1f7e7": "Slutpunkt för mätvärden",
   "92331a279d905231": "Slutpunkt för loggar",
@@ -21425,7 +21527,6 @@
   "5d79960ab601b701": "Välj kortkommando",
   "2fbd421139ce3c29": "Gå tillbaka",
   "c4828c33d09ed09c": "Gå framåt",
-  "18600b36873c0a35": "T3 Code start",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -23612,8 +23713,21 @@
   "a0a40e4f3b7652dd": ["Poster i ", ["label"]],
   "6bfbb7478e35f0f6": "ordlistan",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" via ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " via ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Det gick inte att infoga färdighetens instruktioner. Välj en fullständig, läsbar lokal färdighetsfil.",
   "215ec8bfe5df602c": "Infogar fortfarande färdighetens instruktioner i det här meddelandet.",

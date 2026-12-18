@@ -136,6 +136,7 @@ import { SUPPORTED_LOCALES } from "../../i18n/locales";
 import { BackgroundActivitySettingsRow } from "./BackgroundActivitySettings";
 import { AdvancedSettings } from "./AdvancedSettings";
 import { PullRequestLinksOpenInAppSetting } from "./IntegrationsSettings";
+import { T3ImportSection } from "./T3ImportSection";
 import { StorageCleanupSections } from "./StorageSettings";
 import { UpdateTrackSwitchDialog } from "./UpdateTrackSwitchDialog";
 import { environmentIdsKey } from "~/state/environmentAtomList";
@@ -2579,6 +2580,9 @@ export function MaintenanceSettingsPanel() {
         />
       </SettingsSection>
 
+      {window.desktopBridge && scope.kind !== "project" && scope.kind !== "checkout" && (
+        <T3ImportSection environmentId={environmentId} />
+      )}
       <StorageCleanupSections />
 
       <SettingsSection id="diagnostics-section" title={gt`Diagnostics`}>
@@ -2616,7 +2620,11 @@ export function AboutSettingsPanel() {
   const telemetryOff = managedTelemetryOffMessage(primaryPolicy, messages);
   return (
     <SettingsPageContainer>
-      <SettingsSection id="about" title={gt`App`}>
+      <SettingsSection
+        id="about"
+        title={gt`T3 Code Infinity (Multiplayer Fork)`}
+        description={gt`T-Infinity is an unofficial fork of T3 Code. It is independent of T3 Tools, Inc., which does not maintain or endorse it.`}
+      >
         {primaryPolicy ? (
           <SettingsRow
             title={gt`Organization`}
@@ -2671,7 +2679,7 @@ export function AboutSettingsPanel() {
           {...setting("privacy-policy")}
           description={
             telemetryOff === undefined
-              ? gt`How we handle your data, including the pseudonymous product usage data T3 Code collects.`
+              ? gt`How we handle your data, including the pseudonymous product usage data T3 Code Infinity collects.`
               : gt`How we handle your data. ${{ telemetryOff }}`
           }
           control={
@@ -2686,7 +2694,7 @@ export function AboutSettingsPanel() {
         />
         <SettingsRow
           {...setting("open-source-licenses")}
-          description={gt`Notices for dependencies, assets, and optional tools used by T3 Code.`}
+          description={gt`Notices for dependencies, assets, and optional tools used by T3 Code Infinity.`}
           control={
             <Button
               render={<Link to="/settings/open-source-licenses" />}

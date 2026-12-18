@@ -13862,7 +13862,17 @@
   "ec4bf0bce12d6b9c": "Wird verknüpft...",
   "3e42814d5a07cf27": "Verknüpfen",
   "2fa87a620c5db1e0": "Pull Request verknüpfen",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " möchte mergen in ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " möchte mergen in ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Maintainer-Zugriff konnte nicht gespeichert werden",
   "0132728080519974": [
     [
@@ -15434,7 +15444,14 @@
   "90084d8fffa782d8": "Von dir verknüpft",
   "d7ed527e069220cf": "Aus diesem Thread erstellt",
   "8f6d43742110dd63": "Vom Agenten verknüpft",
-  "a3d03da7c8b9912e": ["verknüpft", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "verknüpft",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Im Stack gefunden",
   "edd5611a96a67013": "Verworfen",
   "3d6039f3e56f6448": "Warte auf Status des Hosts",
@@ -15463,10 +15480,24 @@
   "5f029a6440de2840": "Verknüpfte Elemente nicht verfügbar",
   "f4c3f09d10b451b3": "Die Umgebung des Threads ist nicht verfügbar.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " verknüpft"], "other": [["count"], " verknüpft"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " verknüpft"],
+        "other": [["count"], " verknüpft"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " offen"], "other": [["count"], " offen"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " offen"],
+        "other": [["count"], " offen"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Beobachtet: Der Agent wird geweckt, wenn Checks fertig sind, jemand kommentiert oder der Branch Konflikte hat",
   "15a560968264b0ed": "Öffnen",
@@ -16163,7 +16194,16 @@
   "e05df18a60c4310e": "Gemeinsame Richtlinie",
   "1a242d5421628927": "Steuert, ob Hintergrundarbeit laufen darf, nachdem ein abonniertes Intervall ausgelöst wurde.",
   "77fdf9a4e5c0285d": "Status der Remote-Branches im Hintergrund aktualisieren.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "Sekunde", "other": "Sekunden" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Sekunde",
+        "other": "Sekunden"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervall für Anbieterzustand",
   "bae66b38e31db722": "Verfügbarkeit, Versionen und Anmeldestatus der Anbieter aktualisieren. Aktualisierungen des Modellkatalogs folgen den Update-Prüfungen der Anbieter.",
   "4105164e21ea3baf": "Energiemonitor des Hosts",
@@ -19426,7 +19466,6 @@
   "6c79046ad1a11f7d": "Wach halten, während Agenten arbeiten auf Standard zurücksetzen",
   "a468efeb1dea3419": "Prozesse, Ressourcennutzung und Logs in dieser Umgebung untersuchen.",
   "87cd79254ab0a7e9": "Prozesse, Ressourcennutzung und Logs jeweils einer Umgebung untersuchen.",
-  "191fbce0f977ee6b": "App",
   "479399190a553894": "Organisation",
   "515276a96c03e6f4": [
     "Diese Umgebung wird von ",
@@ -19435,9 +19474,7 @@
   ],
   "f21837892a7c1322": "Sieh deine Agenten, importiere Projekte und richte dein Smartphone ein.",
   "4caaafb5bd6e5556": "Rechtliches",
-  "3f03f3e80b3c8c28": "Wie wir mit deinen Daten umgehen, einschließlich der pseudonymen Produktnutzungsdaten, die T3 Code erfasst.",
   "839480a750be0623": ["Wie wir mit deinen Daten umgehen. ", ["telemetryOff"]],
-  "54519fa37a8ba2b2": "Hinweise zu Abhängigkeiten, Assets und optionalen Tools, die T3 Code verwendet.",
   "e39a57514be028e9": "Review",
   "7c0512387c3a42ea": "Stable",
   "3476687eaa175b32": "Nightly",
@@ -20439,6 +20476,63 @@
   "a899361f5deb3476": "Beliebige lokale Dateien",
   "8c92f29a2b29adb5": "Nicht committete Änderungen",
   "deb572d6e83f3818": "Bearbeitete versionierte Dateien",
+  "0f5237545c25b433": "T3 Code Infinity (Multiplayer Fork)",
+  "a2116bf6ad6d7a34": "T-Infinity ist ein inoffizieller Fork von T3 Code. T3 Tools, Inc. ist unabhängig davon und wartet oder unterstützt ihn nicht.",
+  "3c80edf60d57c2f0": "Umgang mit Daten einschließlich der von T3 Code Infinity erfassten pseudonymen Nutzungsdaten.",
+  "e4af615916b91834": "Hinweise zu Abhängigkeiten, Ressourcen und optionalen Werkzeugen von T3 Code Infinity.",
+  "f70fc44cd3aec022": "T3 Code Infinity",
+  "06b7895c7e952caf": "(Multiplayer Fork)",
+  "b543bed3aa8ca234": "Das lokale T3 Code-Profil kann nicht gelesen werden.",
+  "aa7513003c70be03": ["Importiere ", ["_gt_1"], " von ", ["_gt_2"]],
+  "c6455dd5c68ae7fe": "Import fehlgeschlagen",
+  "a868ed91f75c7c99": "Gestoppt. ",
+  "31fc77569ed0032f": "Fertig. ",
+  "03b2be8bb045116c": [
+    ["_gt_1"],
+    " neu, ",
+    ["_gt_2"],
+    " bereits importiert, ",
+    ["_gt_3"],
+    " fehlgeschlagen."
+  ],
+  "73da402a59223645": "Import gestoppt. Bei einem erneuten Versuch werden vorhandene Kopien übersprungen.",
+  "0e95b259c43cb22a": "Aus T3 Code importieren",
+  "d56431bd49f79764": "In T-Infinity fortsetzen",
+  "c01cf385d5160a11": "Lokale Chats kopieren oder einen Chat privat in T-Infinity fortsetzen.",
+  "a61f175eb202a28b": "Projekte oder Chats suchen oder eine Thread-ID einfügen",
+  "e13a09ae6b8329e5": "T3 Code durchsuchen",
+  "1e66ad197160d303": "Treffer auswählen",
+  "9f93ec7504919668": [["_gt_1"], " Chats"],
+  "325d1907d63b9de9": ["Projekte (", ["_gt_1"], ")"],
+  "512c0fd8ae5f4b68": "Archiviert",
+  "a44fe4b8ccc158e0": ["Auswahl importieren (", ["_gt_1"], ")"],
+  "4afbfb5af2bf4f15": "Einstellungen importieren",
+  "18d52101b188bd2c": "Import prüfen",
+  "117f0bb9fad08302": "Kopiert abgeschlossene Nutzer- und Assistententexte einmalig. Beide Apps verwenden dieselben Dateien. Chats öffnen im Projektstamm ohne Worktrees, Anhänge, Zugangsdaten oder laufende Agenten. Vorhandene Kopien bleiben unverändert.",
+  "89d35f96068fbc93": "Auswahl aufheben",
+  "5259aa3637fadf1b": "Mit Chats auswählen",
+  "3c7c968f2a1b219c": "In T-Infinity fortsetzen",
+  "58a56cb3f0905132": "Mehr anzeigen",
+  "9d3d5603d24d5f78": "Chat, Seitenleiste, Browser, Sprache und allgemeine Einstellungen",
+  "6297a67062d6309b": "Standardmodelle, Favoriten und Thread-Einstellungen",
+  "3990d38bc6050d4d": "Anzeigeeinstellungen ersetzen",
+  "9735b071646f1423": "Farbpaletten hinzufügen",
+  "4b1907bc361c8b2d": "Tastenkürzel zusammenführen",
+  "0892d5f3c3362117": "Lokale Projekte werden gelesen…",
+  "e745e4749cd449ed": "Nach aktuellem Eintrag stoppen",
+  "516d7b82d1b587a9": "Aus T3 Code importieren",
+  "6019b493a411c1ca": "Verwende eine ws://- oder wss://-Adresse ohne Pfad, Zugangsdaten oder Abfrage.",
+  "de2303b08c7ecc3c": "Mehrspieler-Einstellungen konnten nicht gespeichert werden.",
+  "4b4d6e840e7a1bd4": "Vorgaben für neue Räume auf diesem Gerät. Bestehende Verbindungen behalten ihre Rechte. Alle verwenden ihr eigenes Agentenkonto.",
+  "5fff7b40a871c787": "Name in gemeinsamen Chats. Du kannst ihn pro Raum ändern.",
+  "0032ea5c23c22ce8": "Relay für Wiederverbindungen",
+  "38d9bfe6200e367b": "Füllt beim Speichern die Relay-Adresse aus. Jede Verbindung erfordert deine Zustimmung.",
+  "58ebddf2e0d25bac": "Als Zuschauer starten",
+  "8481c93d6a8534af": "Beim Erstellen oder Annehmen einer Einladung standardmäßig nur Lesezugriff auswählen.",
+  "8500d9252a913cd7": "Beim Verbinden die öffentliche Adresse beim STUN-Server von Google erfragen. In lokalen Netzen deaktiviert lassen.",
+  "6b268e06ed44479c": "Relay",
+  "50f0f4864a97ecf6": "Einladen",
+  "318ff2484adf4f6a": "Startseite · T3 Code Infinity (Multiplayer Fork)",
   "d359c0e820b71a1f": "Traces-Endpunkt",
   "e3c9ceb7fbf1f7e7": "Metriken-Endpunkt",
   "92331a279d905231": "Logs-Endpunkt",
@@ -21621,7 +21715,6 @@
   "5d79960ab601b701": "Tastenkürzel wählen",
   "2fbd421139ce3c29": "Zurück",
   "c4828c33d09ed09c": "Vorwärts",
-  "18600b36873c0a35": "T3-Code-Startseite",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -23846,8 +23939,21 @@
   "a0a40e4f3b7652dd": [["label"], ": Einträge"],
   "6bfbb7478e35f0f6": "Wörterbuch",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" über ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " über ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Die Skill-Anweisungen konnten nicht eingefügt werden. Wähle eine vollständige, lesbare lokale Skill-Datei.",
   "215ec8bfe5df602c": "Die Skill-Anweisungen werden noch in diese Nachricht eingefügt.",

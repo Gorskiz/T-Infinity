@@ -9396,7 +9396,11 @@
           [
             "term",
             "select",
-            { "cr": "change requesty", "mr": "merge requesty", "other": "pull requesty" }
+            {
+              "cr": "change requesty",
+              "mr": "merge requesty",
+              "other": "pull requesty"
+            }
           ]
         ],
         "many": [
@@ -9405,7 +9409,11 @@
           [
             "term",
             "select",
-            { "cr": "change requestów", "mr": "merge requestów", "other": "pull requestów" }
+            {
+              "cr": "change requestów",
+              "mr": "merge requestów",
+              "other": "pull requestów"
+            }
           ]
         ],
         "one": [
@@ -9414,7 +9422,11 @@
           [
             "term",
             "select",
-            { "cr": "change request", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "change request",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -9423,7 +9435,11 @@
           [
             "term",
             "select",
-            { "cr": "change requesta", "mr": "merge requesta", "other": "pull requesta" }
+            {
+              "cr": "change requesta",
+              "mr": "merge requesta",
+              "other": "pull requesta"
+            }
           ]
         ]
       }
@@ -14855,7 +14871,17 @@
   "ec4bf0bce12d6b9c": "Podlinkowywanie...",
   "3e42814d5a07cf27": "Podlinkuj",
   "2fa87a620c5db1e0": "Podlinkuj pull requesta",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " chce scalić do ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " chce scalić do ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Nie udało się zapisać dostępu opiekuna",
   "0132728080519974": [
     "Nie udało się skopiować linku do ",
@@ -16701,7 +16727,14 @@
   "90084d8fffa782d8": "Powiązane przez Ciebie",
   "d7ed527e069220cf": "Utworzone z tego wątku",
   "8f6d43742110dd63": "Powiązane przez agenta",
-  "a3d03da7c8b9912e": ["powiązano", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "powiązano",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Znalezione w stacku",
   "edd5611a96a67013": "Odrzucone",
   "3d6039f3e56f6448": "Oczekiwanie na stan hosta",
@@ -17477,7 +17510,12 @@
     [
       "count",
       "plural",
-      { "few": "sekundy", "many": "sekund", "one": "sekunda", "other": "sekundy" }
+      {
+        "few": "sekundy",
+        "many": "sekund",
+        "one": "sekunda",
+        "other": "sekundy"
+      }
     ]
   ],
   "ec045fc4902f8611": "Interwał sprawdzania stanu dostawcy",
@@ -20844,7 +20882,6 @@
   "6c79046ad1a11f7d": "Zresetuj nieusypianie podczas pracy agentów do domyślnego",
   "a468efeb1dea3419": "Sprawdzaj procesy, użycie zasobów i logi w tym środowisku.",
   "87cd79254ab0a7e9": "Sprawdzaj procesy, użycie zasobów i logi w jednym środowisku naraz.",
-  "191fbce0f977ee6b": "Aplikacja",
   "479399190a553894": "Organizacja",
   "515276a96c03e6f4": [
     "To środowisko jest zarządzane przez ",
@@ -20853,9 +20890,7 @@
   ],
   "f21837892a7c1322": "Zobacz swoje agenty, zaimportuj projekty i skonfiguruj telefon.",
   "4caaafb5bd6e5556": "Informacje prawne",
-  "3f03f3e80b3c8c28": "Jak postępujemy z Twoimi danymi, w tym z pseudonimowymi danymi o użytkowaniu produktu, które zbiera T3 Code.",
   "839480a750be0623": ["Jak przetwarzamy Twoje dane. ", ["telemetryOff"]],
-  "54519fa37a8ba2b2": "Uwagi o zależnościach, zasobach i opcjonalnych narzędziach używanych przez T3 Code.",
   "e39a57514be028e9": "Przegląd",
   "7c0512387c3a42ea": "Stable",
   "3476687eaa175b32": "Nightly",
@@ -21880,6 +21915,64 @@
   "a899361f5deb3476": "Dowolne lokalne pliki",
   "8c92f29a2b29adb5": "Niezacommitowane zmiany",
   "deb572d6e83f3818": "Edytowane pliki śledzone",
+  "0f5237545c25b433": "T3 Code Infinity (Multiplayer Fork)",
+  "a2116bf6ad6d7a34": "T-Infinity to nieoficjalny fork T3 Code, niezależny od T3 Tools, Inc. Firma nie utrzymuje go ani nie promuje.",
+  "3c80edf60d57c2f0": "Przetwarzanie danych, w tym pseudonimizowanych danych o użyciu zbieranych przez T3 Code Infinity.",
+  "e4af615916b91834": "Informacje o zależnościach, zasobach i opcjonalnych narzędziach T3 Code Infinity.",
+  "f70fc44cd3aec022": "T3 Code Infinity",
+  "06b7895c7e952caf": "(Multiplayer Fork)",
+  "b543bed3aa8ca234": "Nie można odczytać lokalnego profilu T3 Code.",
+  "aa7513003c70be03": ["Importowanie ", ["_gt_1"], " z ", ["_gt_2"]],
+  "c6455dd5c68ae7fe": "Import nie powiódł się",
+  "a868ed91f75c7c99": "Zatrzymano. ",
+  "31fc77569ed0032f": "Gotowe. ",
+  "03b2be8bb045116c": [
+    "Nowe ",
+    ["_gt_1"],
+    ", już zaimportowane ",
+    ["_gt_2"],
+    ", błędy ",
+    ["_gt_3"],
+    "."
+  ],
+  "73da402a59223645": "Zatrzymano import. Ponów próbę, aby pominąć istniejące kopie.",
+  "0e95b259c43cb22a": "Importuj z T3 Code",
+  "d56431bd49f79764": "Kontynuuj w T-Infinity",
+  "c01cf385d5160a11": "Skopiuj lokalne rozmowy lub kontynuuj jedną prywatnie w T-Infinity.",
+  "a61f175eb202a28b": "Wyszukaj projekty lub rozmowy albo wklej identyfikator wątku",
+  "e13a09ae6b8329e5": "Szukaj w T3 Code",
+  "1e66ad197160d303": "Zaznacz wyniki",
+  "9f93ec7504919668": ["Rozmowy (", ["_gt_1"], ")"],
+  "325d1907d63b9de9": ["Projekty (", ["_gt_1"], ")"],
+  "512c0fd8ae5f4b68": "W archiwum",
+  "a44fe4b8ccc158e0": ["Importuj wybrane (", ["_gt_1"], ")"],
+  "4afbfb5af2bf4f15": "Importuj ustawienia",
+  "18d52101b188bd2c": "Sprawdź import",
+  "117f0bb9fad08302": "Kopiuje raz ukończone wiadomości tekstowe użytkownika i asystenta. Obie aplikacje używają tych samych plików. Wątki otwierają się w katalogu głównym projektu bez drzew roboczych, załączników, danych logowania i aktywnych agentów. Istniejące kopie pozostają bez zmian.",
+  "89d35f96068fbc93": "Wyczyść zaznaczenie",
+  "5259aa3637fadf1b": "Zaznacz z rozmowami",
+  "3c7c968f2a1b219c": "Kontynuuj w T-Infinity",
+  "58a56cb3f0905132": "Pokaż więcej",
+  "9d3d5603d24d5f78": "Czat, pasek boczny, przeglądarka, głos i ustawienia ogólne",
+  "6297a67062d6309b": "Domyślne modele, ulubione i ustawienia wątków",
+  "3990d38bc6050d4d": "Zastąp ustawienia wyświetlania",
+  "9735b071646f1423": "Dodaj palety motywów",
+  "4b1907bc361c8b2d": "Scal skróty klawiszowe",
+  "0892d5f3c3362117": "Odczytywanie projektów lokalnych…",
+  "e745e4749cd449ed": "Zatrzymaj po bieżącym elemencie",
+  "516d7b82d1b587a9": "Importuj z T3 Code",
+  "6019b493a411c1ca": "Użyj adresu ws:// lub wss:// bez ścieżki, danych logowania i zapytania.",
+  "de2303b08c7ecc3c": "Nie udało się zapisać ustawień współpracy.",
+  "4b4d6e840e7a1bd4": "Ustawienia nowych pokoi na tym urządzeniu. Istniejące połączenia zachowują uprawnienia. Każdy korzysta z własnego konta agenta.",
+  "5fff7b40a871c787": "Nazwa w udostępnionych rozmowach. Możesz ją zmienić w każdym pokoju.",
+  "0032ea5c23c22ce8": "Przekaźnik do ponownego łączenia",
+  "38d9bfe6200e367b": "Wypełnia adres przekaźnika przy zapisie. Każde połączenie wymaga zgody.",
+  "58ebddf2e0d25bac": "Rozpocznij jako obserwator",
+  "8481c93d6a8534af": "Domyślnie wybiera tryb tylko do odczytu przy tworzeniu i przyjmowaniu zaproszeń.",
+  "8500d9252a913cd7": "Pyta serwer STUN Google o Twój publiczny adres przy łączeniu. Pozostaw wyłączone w sieci lokalnej.",
+  "6b268e06ed44479c": "Przekaźnik",
+  "50f0f4864a97ecf6": "Zaproś",
+  "318ff2484adf4f6a": "Strona główna · T3 Code Infinity (Multiplayer Fork)",
   "d359c0e820b71a1f": "Punkt końcowy trace'ów",
   "e3c9ceb7fbf1f7e7": "Punkt końcowy metryk",
   "92331a279d905231": "Punkt końcowy logów",
@@ -23099,7 +23192,6 @@
   "5d79960ab601b701": "Wybierz skrót",
   "2fbd421139ce3c29": "Wstecz",
   "c4828c33d09ed09c": "Do przodu",
-  "18600b36873c0a35": "Strona główna T3 Code",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -25476,8 +25568,21 @@
   "a0a40e4f3b7652dd": [["label"], ": wpisy"],
   "6bfbb7478e35f0f6": "słownik",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" przez ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " przez ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Nie udało się wstawić instrukcji umiejętności. Wybierz kompletny, czytelny lokalny plik umiejętności.",
   "215ec8bfe5df602c": "Nadal trwa wstawianie instrukcji umiejętności do tej wiadomości.",

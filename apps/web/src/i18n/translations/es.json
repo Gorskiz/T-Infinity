@@ -8500,7 +8500,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitud de cambios", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "solicitud de cambios",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8509,7 +8513,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitudes de cambios", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "solicitudes de cambios",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -13713,7 +13721,17 @@
   "ec4bf0bce12d6b9c": "Vinculando...",
   "3e42814d5a07cf27": "Vincular",
   "2fa87a620c5db1e0": "Vincular pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " quiere fusionar en ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " quiere fusionar en ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "No se pudo guardar el acceso de los mantenedores",
   "0132728080519974": [
     "No se pudo copiar el enlace de la ",
@@ -15363,7 +15381,14 @@
   "90084d8fffa782d8": "Vinculada por ti",
   "d7ed527e069220cf": "Creada desde este hilo",
   "8f6d43742110dd63": "Vinculada por el agente",
-  "a3d03da7c8b9912e": ["vinculada", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "vinculada",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Encontrada en la pila",
   "edd5611a96a67013": "Descartada",
   "3d6039f3e56f6448": "Esperando el estado del host",
@@ -15396,10 +15421,24 @@
   "5f029a6440de2840": "Elementos vinculados no disponibles",
   "f4c3f09d10b451b3": "El entorno del hilo no está disponible.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " vinculada"], "other": [["count"], " vinculadas"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " vinculada"],
+        "other": [["count"], " vinculadas"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " abierta"], "other": [["count"], " abiertas"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " abierta"],
+        "other": [["count"], " abiertas"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Siguiendo: el agente se activa cuando terminan las comprobaciones, alguien comenta o la rama tiene conflictos",
   "15a560968264b0ed": "Abrir",
@@ -16089,7 +16128,16 @@
   "e05df18a60c4310e": "Política compartida",
   "1a242d5421628927": "Controla si el trabajo en segundo plano puede ejecutarse cuando vence un intervalo suscrito.",
   "77fdf9a4e5c0285d": "Actualiza en segundo plano el estado de las ramas remotas.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "segundo", "other": "segundos" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "segundo",
+        "other": "segundos"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalo de estado de los proveedores",
   "bae66b38e31db722": "Actualiza la disponibilidad, las versiones y el estado de autenticación de los proveedores. Las actualizaciones del catálogo de modelos siguen a las comprobaciones de actualización de proveedores.",
   "4105164e21ea3baf": "Monitor de energía del host",
@@ -19356,7 +19404,6 @@
   "6c79046ad1a11f7d": "Restablecer mantener activo mientras los agentes trabajan al valor predeterminado",
   "a468efeb1dea3419": "Inspecciona los procesos, el uso de recursos y los registros de este entorno.",
   "87cd79254ab0a7e9": "Inspecciona los procesos, el uso de recursos y los registros de un entorno cada vez.",
-  "191fbce0f977ee6b": "App",
   "479399190a553894": "Organización",
   "515276a96c03e6f4": [
     "Este entorno lo gestiona ",
@@ -19365,9 +19412,7 @@
   ],
   "f21837892a7c1322": "Consulta tus agentes, importa proyectos y configura tu teléfono.",
   "4caaafb5bd6e5556": "Legal",
-  "3f03f3e80b3c8c28": "Cómo tratamos tus datos, incluidos los datos de uso del producto seudonimizados que recopila T3 Code.",
   "839480a750be0623": ["Cómo tratamos tus datos. ", ["telemetryOff"]],
-  "54519fa37a8ba2b2": "Avisos de las dependencias, recursos y herramientas opcionales que usa T3 Code.",
   "e39a57514be028e9": "Revisar",
   "7c0512387c3a42ea": "Estable",
   "3476687eaa175b32": "Nightly",
@@ -20362,6 +20407,63 @@
   "a899361f5deb3476": "Cualquier archivo local",
   "8c92f29a2b29adb5": "Cambios sin commit",
   "deb572d6e83f3818": "Archivos con seguimiento editados",
+  "0f5237545c25b433": "T3 Code Infinity (Multiplayer Fork)",
+  "a2116bf6ad6d7a34": "T-Infinity es una versión no oficial de T3 Code, independiente de T3 Tools, Inc., que no la mantiene ni la respalda.",
+  "3c80edf60d57c2f0": "Tratamiento de datos, incluidos los datos de uso seudonimizados que recopila T3 Code Infinity.",
+  "e4af615916b91834": "Avisos sobre dependencias, recursos y herramientas opcionales de T3 Code Infinity.",
+  "f70fc44cd3aec022": "T3 Code Infinity",
+  "06b7895c7e952caf": "(Multiplayer Fork)",
+  "b543bed3aa8ca234": "No se puede leer el perfil local de T3 Code.",
+  "aa7513003c70be03": ["Importando ", ["_gt_1"], " de ", ["_gt_2"]],
+  "c6455dd5c68ae7fe": "Error de importación",
+  "a868ed91f75c7c99": "Detenido. ",
+  "31fc77569ed0032f": "Finalizado. ",
+  "03b2be8bb045116c": [
+    ["_gt_1"],
+    " nuevos, ",
+    ["_gt_2"],
+    " ya importados, ",
+    ["_gt_3"],
+    " fallidos."
+  ],
+  "73da402a59223645": "Importación detenida. Vuelve a intentarlo para omitir las copias existentes.",
+  "0e95b259c43cb22a": "Importar desde T3 Code",
+  "d56431bd49f79764": "Continuar en T-Infinity",
+  "c01cf385d5160a11": "Copia conversaciones locales o continúa una en privado en T-Infinity.",
+  "a61f175eb202a28b": "Busca proyectos o conversaciones, o pega un ID de hilo",
+  "e13a09ae6b8329e5": "Buscar en T3 Code",
+  "1e66ad197160d303": "Seleccionar coincidencias",
+  "9f93ec7504919668": [["_gt_1"], " conversaciones"],
+  "325d1907d63b9de9": ["Proyectos (", ["_gt_1"], ")"],
+  "512c0fd8ae5f4b68": "Archivado",
+  "a44fe4b8ccc158e0": ["Importar selección (", ["_gt_1"], ")"],
+  "4afbfb5af2bf4f15": "Importar ajustes",
+  "18d52101b188bd2c": "Revisar importación",
+  "117f0bb9fad08302": "Copia una vez los mensajes de texto completos del usuario y el asistente. Ambas aplicaciones usan los mismos archivos. Los hilos se abren en la raíz del proyecto sin worktrees, adjuntos, credenciales ni agentes activos. Las copias existentes no cambian.",
+  "89d35f96068fbc93": "Borrar selección",
+  "5259aa3637fadf1b": "Seleccionar con chats",
+  "3c7c968f2a1b219c": "Continuar en T-Infinity",
+  "58a56cb3f0905132": "Mostrar más",
+  "9d3d5603d24d5f78": "Chat, barra lateral, navegador, voz y preferencias generales",
+  "6297a67062d6309b": "Modelos predeterminados, favoritos y preferencias de hilos",
+  "3990d38bc6050d4d": "Reemplazar preferencias de visualización",
+  "9735b071646f1423": "Añadir paletas de temas",
+  "4b1907bc361c8b2d": "Combinar atajos de teclado",
+  "0892d5f3c3362117": "Leyendo proyectos locales…",
+  "e745e4749cd449ed": "Detener tras el elemento actual",
+  "516d7b82d1b587a9": "Importar desde T3 Code",
+  "6019b493a411c1ca": "Usa una dirección ws:// o wss:// sin ruta, credenciales ni parámetros.",
+  "de2303b08c7ecc3c": "No se pudieron guardar las preferencias multijugador.",
+  "4b4d6e840e7a1bd4": "Valores para nuevas salas en este dispositivo. Las conexiones existentes conservan sus permisos. Cada participante usa su propia cuenta de agente.",
+  "5fff7b40a871c787": "Nombre visible en conversaciones compartidas. Puedes cambiarlo en cada sala.",
+  "0032ea5c23c22ce8": "Relé de reconexión",
+  "38d9bfe6200e367b": "Rellena la dirección del relé al guardar una conexión. Cada conexión requiere tu aprobación.",
+  "58ebddf2e0d25bac": "Comenzar como espectador",
+  "8481c93d6a8534af": "Selecciona solo lectura por defecto al crear o aceptar una invitación.",
+  "8500d9252a913cd7": "Consulta tu dirección pública en el servidor STUN de Google al conectar. Desactívalo en redes locales.",
+  "6b268e06ed44479c": "Relé",
+  "50f0f4864a97ecf6": "Invitar",
+  "318ff2484adf4f6a": "Inicio · T3 Code Infinity (Multiplayer Fork)",
   "d359c0e820b71a1f": "Endpoint de trazas",
   "e3c9ceb7fbf1f7e7": "Endpoint de métricas",
   "92331a279d905231": "Endpoint de registros",
@@ -21528,7 +21630,6 @@
   "5d79960ab601b701": "Elegir atajo",
   "2fbd421139ce3c29": "Atrás",
   "c4828c33d09ed09c": "Adelante",
-  "18600b36873c0a35": "Inicio de T3 Code",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -23775,8 +23876,21 @@
   "a0a40e4f3b7652dd": ["Entradas del ", ["label"]],
   "6bfbb7478e35f0f6": "diccionario",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" a través de ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " a través de ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "No se pudieron insertar las instrucciones de la habilidad. Elige un archivo de habilidad local completo y legible.",
   "215ec8bfe5df602c": "Aún se están insertando las instrucciones de la habilidad en este mensaje.",

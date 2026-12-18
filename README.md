@@ -10,6 +10,16 @@ Run the unsigned `T-Infinity-<version>-x64.exe` installer. Open **T-Infinity** f
 
 To build the desktop installer from a configured development checkout, run `vp run dist:desktop:win:x64`.
 
+## Bring over your T3 Code setup
+
+In the Windows app, open **Settings → Multiplayer → Review import**. Choose individual chats, expand **Projects** for folders, or select all. Use **Continue in T-Infinity** beside a conversation to open just that private copy. No prompt runs until you send one. Import again for new conversations. Existing copies keep their own history.
+
+Both apps use the same project files. Conversations start at the project root and include completed user and assistant text. Attachments, worktrees, running agents, credentials, and sharing permissions stay behind. Review the folder and current branch before starting work.
+
+You can import preferences without selecting any conversations. The optional groups cover display, general and chat settings, model preferences, published theme palettes, and keyboard shortcuts. Review these choices before applying them because they can replace your local preferences.
+
+**Settings → Multiplayer** also sets the display name, viewer access, Google STUN preference, and reconnect relay for new rooms on this device. Existing connections retain their permissions.
+
 ## Optional browser launcher
 
 Install Git for Windows and Node.js with npm. Run the unsigned T-Infinity installer, then start T-Infinity from the Start menu. The first launch needs internet access and can take several minutes. Keep the terminal open and use your own pairing URL in Chrome or Edge. Keep projects outside the app directory. Upgrades replace that directory. The profile in `%LOCALAPPDATA%\T-Infinity\profile` survives upgrades and uninstall.

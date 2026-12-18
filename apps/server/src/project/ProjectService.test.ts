@@ -1,3 +1,7 @@
+import * as NodeSqlite from "node:sqlite";
+import * as HostProcess from "@t3tools/shared/HostProcess";
+import { ThreadImportService } from "../orchestration-v2/ThreadImportService.ts";
+import * as T3Import from "./T3Import.ts";
 import * as Arr from "effect/Array";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -10,6 +14,8 @@ import {
   CommandId,
   type Project,
   ProjectId,
+  AuthAdministrativeClientScopes,
+  ThreadId,
   type ProjectTrackedFolder,
   ProviderInstanceId,
   ServerSettingsError,
@@ -116,6 +122,109 @@ const layerTestFor = (
   );
 
 const layerTest = layerTestFor(layerMetadata);
+
+it.effect("only the local desktop can copy a T3 conversation and it cannot start a run", () =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const config = yield* ServerConfig.ServerConfig;
+    const home = path.dirname(config.baseDir);
+    const dir = path.join(home, ".t3", "userdata");
+    yield* fs.makeDirectory(dir, { recursive: true });
+    const filename = path.join(dir, "statev2.sqlite");
+    {
+      using db = new NodeSqlite.DatabaseSync(filename);
+      db.exec(`
+ CREATE TABLE projection_projects(project_id,title,workspace_root,deleted_at);
+ INSERT INTO projection_projects VALUES ('source','Example','/work/example',NULL);
+ CREATE TABLE orchestration_v2_projection_threads(thread_id,project_id,title,updated_at,archived_at,deleted_at);
+ INSERT INTO orchestration_v2_projection_threads VALUES('a','source','Example chat','2026-02-01',NULL,NULL),('b','source','Deleted','2026-02-02',NULL,1);
+ CREATE TABLE orchestration_v2_projection_messages(thread_id,role,payload_json,created_at,streaming);
+ INSERT INTO orchestration_v2_projection_messages VALUES ('a','user','{"text":"Hello","context":"private"}','2026-02-01T12:00:00.000Z',0),('a','assistant','{"text":"pending"}','2026-02-01T12:01:00.000Z',1),('b','user','{"text":"deleted"}','2026-02-01T12:02:00.000Z',0);
+ `);
+    }
+    const before = yield* fs.readFile(filename);
+    yield* fs.writeFileString(
+      path.join(dir, "client-settings.json"),
+      '{"chatWidth":"comfortable","browserCustomSearchUrl":"private"}',
+    );
+    yield* fs.writeFileString(
+      path.join(dir, "settings.json"),
+      JSON.stringify({
+        threadGroupsEnabled: true,
+        defaultRuntimeMode: "full-access",
+        providerInstances: { private: {} },
+      }),
+    );
+    const session = { subject: "desktop-bootstrap", scopes: AuthAdministrativeClientScopes };
+    const stub = Layer.succeed(ThreadImportService, {
+      importThread: (input) => {
+        assert.deepEqual(input.messages, [
+          { text: "Hello", role: "user", createdAt: "2026-02-01T12:00:00.000Z" },
+        ]);
+        assert.isUndefined(input.continuationPrompt);
+        assert.isUndefined(input.linkOrigin);
+        assert.equal(input.runtimeMode, "approval-required");
+        return Effect.succeed({
+          projectId: input.projectId,
+          threadId: ThreadId.make("new"),
+          created: true,
+          runId: null,
+        });
+      },
+    });
+    yield* Effect.gen(function* () {
+      const service = yield* T3Import.T3Import;
+      for (const denied of [
+        { ...session, subject: "one-time-token" },
+        { ...session, scopes: [] },
+      ]) {
+        assert.equal(
+          (yield* service.run(denied, { action: "preview" }).pipe(Effect.flip))._tag,
+          "T3ImportError",
+        );
+      }
+      const preview = yield* service.run(session, { action: "preview" });
+      assert.isTrue(preview.action === "preview");
+      if (preview.action !== "preview") return;
+      assert.equal(preview.threads.length, 1);
+      assert.equal(preview.appearance?.chatWidth, "comfortable");
+      assert.deepEqual(preview.models, { threadGroupsEnabled: true });
+      assert.notProperty(preview.preferences ?? {}, "browserCustomSearchUrl");
+      assert.notProperty(preview.appearance ?? {}, "browserCustomSearchUrl");
+      const project = preview.projects[0]!;
+      const job = { action: "import" as const, project, threadId: ThreadId.make("a") };
+      yield* service.run(session, { ...job, threadId: ThreadId.make("b") }).pipe(Effect.flip);
+      yield* service
+        .run(session, { ...job, project: { ...project, workspaceRoot: "/other" } })
+        .pipe(Effect.flip);
+      const first = yield* service.run(session, job);
+      const second = yield* service.run(session, { ...job, threadId: null });
+      assert.isTrue(
+        first.action === "import" &&
+          second.action === "import" &&
+          first.projectId === second.projectId &&
+          !second.created,
+      );
+    }).pipe(
+      Effect.provide(T3Import.layer.pipe(Layer.provide(layerTest), Layer.provide(stub))),
+      Effect.provideService(HostProcess.HomeDirectory, home),
+      Effect.provideService(ServerConfig.ServerConfig, { ...config, mode: "desktop" }),
+    );
+    assert.deepEqual(yield* fs.readFile(filename), before);
+  }).pipe(
+    Effect.provide(
+      Layer.unwrap(
+        Effect.gen(function* () {
+          const fs = yield* FileSystem.FileSystem;
+          const home = yield* fs.makeTempDirectoryScoped({ prefix: "t-infinity-import-" });
+          return ServerConfig.layerTest(home, (yield* Path.Path).join(home, ".t-infinity"));
+        }),
+      ).pipe(Layer.provideMerge(Layer.merge(NodeServices.layer, NodeCrypto.layer))),
+    ),
+    Effect.scoped,
+  ),
+);
 
 it.effect("resolves only the requested active project page in creation order", () =>
   Effect.gen(function* () {

@@ -88,7 +88,7 @@ export class DesktopEnvironment extends Context.Service<
   }
 >()("@t3tools/desktop/app/DesktopEnvironment") {}
 
-const APP_BASE_NAME = "T-Infinity";
+const APP_BASE_NAME = "T3 Code Infinity";
 
 function resolveDesktopAppStageLabel(input: {
   readonly isDevelopment: boolean;
@@ -109,7 +109,9 @@ export function resolveDesktopAppBranding(input: {
   return {
     baseName: APP_BASE_NAME,
     stageLabel,
-    displayName: input.isDevelopment ? `${APP_BASE_NAME} (${stageLabel})` : APP_BASE_NAME,
+    displayName: input.isDevelopment
+      ? `${APP_BASE_NAME} (Multiplayer Fork) · ${stageLabel}`
+      : `${APP_BASE_NAME} (Multiplayer Fork)`,
   };
 }
 
