@@ -31,8 +31,8 @@ jobs:
               target: nsis,
               rust: x86_64-pc-windows-msvc,
             }
-          - { os: macos-15, platform: mac, arch: arm64, target: dmg, rust: aarch64-apple-darwin }
-          - { os: macos-15, platform: mac, arch: x64, target: dmg, rust: x86_64-apple-darwin }
+          - { os: macos-26, platform: mac, arch: arm64, target: dmg, rust: aarch64-apple-darwin }
+          - { os: macos-26, platform: mac, arch: x64, target: dmg, rust: x86_64-apple-darwin }
           - {
               os: ubuntu-24.04,
               platform: linux,
