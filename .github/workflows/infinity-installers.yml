@@ -60,6 +60,10 @@ jobs:
       - uses: ./.github/actions/setup-ci-deps
         with:
           install-args: --frozen-lockfile --filter=@t3tools/desktop... --filter=t3... --filter=@t3tools/scripts... --filter=@t3tools/web...
+      # Cached Vite+ exposes a Git Bash path. Node's child processes need the Windows path.
+      - name: Expose Vite+ to Windows packaging
+        if: runner.os == 'Windows'
+        run: cygpath -w "$HOME/.vite-plus/bin" >> "$GITHUB_PATH"
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
         with:
           toolchain: stable
