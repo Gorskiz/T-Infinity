@@ -16,17 +16,10 @@ module.exports = async ({ appOutDir, electronPlatformName, arch, packager }) => 
     return;
   }
   const targetArch = ["ia32", "x64", "armv7l", "arm64", "universal"][arch];
-  const runsWithRosetta =
-    electronPlatformName === "darwin" &&
-    process.platform === "darwin" &&
-    process.arch === "arm64" &&
-    targetArch === "x64";
-  if (
-    electronPlatformName !== process.platform ||
-    (targetArch !== process.arch && !runsWithRosetta)
-  ) {
+  // Running Intel Electron under Rosetta can stall on hosted Apple silicon runners.
+  if (electronPlatformName !== process.platform || targetArch !== process.arch) {
     console.log(
-      `[server-compile-cache] Skipping unexecutable target ${electronPlatformName}/${targetArch}`,
+      `[server-compile-cache] Skipping cross-build target ${electronPlatformName}/${targetArch}`,
     );
     return;
   }
