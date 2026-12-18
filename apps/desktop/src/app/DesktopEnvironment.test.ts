@@ -64,6 +64,20 @@ describe("DesktopEnvironment", () => {
     }),
   );
 
+  it.effect.each(["darwin", "linux"] as const)(
+    "isolates packaged %s state even when launched from T3",
+    (platform) =>
+      Effect.gen(function* () {
+        const environment = yield* makeEnvironment(
+          { platform, isPackaged: true },
+          { T3CODE_HOME: "/Users/alice/.t3" },
+        );
+        assert.equal(environment.stateDir, "/Users/alice/.t-infinity/userdata");
+        assert.isTrue(environment.appDataDirectory.endsWith("/T-Infinity"));
+        assert.equal(environment.serverRoot, environment.appRoot);
+      }),
+  );
+
   it.effect("keeps implicit development state separate from production state", () =>
     Effect.gen(function* () {
       const development = yield* makeEnvironment(

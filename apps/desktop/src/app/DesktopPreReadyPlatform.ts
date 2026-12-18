@@ -39,11 +39,16 @@ function readCommandLineSwitchValue(
   return value.length > 0 ? value : null;
 }
 
+const earlyEnvironment = (homeDirectory: string) =>
+  Electron.app.isPackaged
+    ? { ...process.env, T3CODE_HOME: NodePath.posix.join(homeDirectory, ".t-infinity") }
+    : process.env;
+
 export const resolveEarlyLinuxElectronOptionsFromProcess = (
   homeDirectory: string,
 ): DesktopEarlyElectronStartup.EarlyLinuxElectronOptions =>
   DesktopEarlyElectronStartup.resolveEarlyLinuxElectronOptions({
-    env: process.env,
+    env: earlyEnvironment(homeDirectory),
     homeDirectory,
     joinPath: NodePath.posix.join,
     readFileString: (path) => NodeFS.readFileSync(path, "utf8"),
@@ -81,7 +86,7 @@ export const make = Effect.gen(function* () {
 
     if (linux !== null) {
       DesktopEarlyElectronStartup.restoreEarlyLinuxDeviceScaleFactor({
-        env: process.env,
+        env: earlyEnvironment(homeDirectory),
         homeDirectory,
         joinPath: NodePath.posix.join,
         commandLine: Electron.app.commandLine,
@@ -159,7 +164,9 @@ export const make = Effect.gen(function* () {
                 appImagePath: appImagePath.value,
                 executablePath: process.execPath,
                 pid: process.pid,
-                t3Home: Option.map(linuxDesktopEntryConfig.t3Home, NodePath.posix.resolve),
+                t3Home: Electron.app.isPackaged
+                  ? Option.some(NodePath.posix.join(homeDirectory, ".t-infinity"))
+                  : Option.map(linuxDesktopEntryConfig.t3Home, NodePath.posix.resolve),
               }),
               { encoding: "utf8", mode: 0o755 },
             );
@@ -174,7 +181,7 @@ export const make = Effect.gen(function* () {
               appVersion: Electron.app.getVersion(),
             }).displayName,
             execTarget,
-            scheme: ElectronProtocol.getDesktopScheme(linux.isDevelopment),
+            scheme: linux.isDevelopment ? "tinfinity-dev" : "tinfinity",
             ...(iconPath === undefined ? {} : { iconPath }),
           }),
           "utf8",
@@ -187,7 +194,7 @@ export const make = Effect.gen(function* () {
       }
       // Chromium keeps only the last --disable-features value, so pass the merged list.
       const disableFeatures = DesktopEarlyElectronStartup.resolveLinuxDisableFeaturesSwitch({
-        env: process.env,
+        env: earlyEnvironment(homeDirectory),
         ozonePlatform: readCommandLineSwitchValue(Electron.app.commandLine, "ozone-platform"),
         enableFeatures: readCommandLineSwitchValue(Electron.app.commandLine, "enable-features"),
         disableFeatures: readCommandLineSwitchValue(Electron.app.commandLine, "disable-features"),

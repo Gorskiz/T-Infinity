@@ -161,10 +161,9 @@ const make = Effect.fn("desktop.environment.make")(function* (
       : input.platform === "darwin"
         ? path.join(homeDirectory, "Library", "Application Support")
         : Option.getOrElse(config.xdgConfigHome, () => path.join(homeDirectory, ".config"));
-  const t3Home =
-    input.isPackaged && input.platform === "win32"
-      ? Option.some(path.join(homeDirectory, ".t-infinity"))
-      : config.t3Home;
+  const t3Home = input.isPackaged
+    ? Option.some(path.join(homeDirectory, ".t-infinity"))
+    : config.t3Home;
   const baseDir = resolveDesktopBaseDir({
     homeDirectory,
     joinPath: path.join,
@@ -204,10 +203,9 @@ const make = Effect.fn("desktop.environment.make")(function* (
     appPath: input.appPath,
     resourcesPath,
     homeDirectory,
-    appDataDirectory:
-      input.isPackaged && input.platform === "win32"
-        ? path.join(appDataDirectory, "T-Infinity")
-        : appDataDirectory,
+    appDataDirectory: input.isPackaged
+      ? path.join(appDataDirectory, "T-Infinity")
+      : appDataDirectory,
     baseDir,
     configuredT3Home: t3Home,
     stateDir,
