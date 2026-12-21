@@ -73,6 +73,14 @@ The local server blocks all registered agent providers from startup, including a
 
 This restriction does not disable shell commands, external tools or other servers. Never give teammates a T3 pairing link, terminal access or keys. Do not connect an agent-enabled environment for a chat-only test.
 
+### Private Codex
+
+Use the bundled desktop interface with the official Codex CLI installed on each machine. Connect two editors by direct invite. In **Multiplayer**, choose **Private Codex** and **Sign in with ChatGPT**. Each person authorizes their own plan in their own browser. Return and choose **Check connection**. Confirm the displayed account and model before sending. Never paste a login link into the room.
+
+**Ask Codex privately** sends a single text prompt after confirmation. It uses a fresh Codex session in an empty directory. Room posts, project files and previous answers are never attached automatically. The request can consume ChatGPT plan usage or available credits. There is no fallback to API keys or another person's plan. Cancelling cannot undo usage already incurred.
+
+To share a completed reply, clear the room draft first. Select **Review in room draft**, check the text (up to 8,192 characters), then **Post to room**. Nothing is posted automatically. Use **Check connection** for a new turn. **Close** hides the panel. **Sign out** disconnects the local account. You can also revoke access in ChatGPT settings. Leaving a room does not sign you out. No sign-in is required for regular room chat.
+
 ### Share a project in direct chat
 
 The host selects an editor by number. Each editor connects only to the host. File sharing, sync and render requests use that individual connection. Switching the selected editor leaves other shares running. For a first test, have the person with the footage host the room and share a folder containing one expendable clip. Keep two-way sync off for the originals.

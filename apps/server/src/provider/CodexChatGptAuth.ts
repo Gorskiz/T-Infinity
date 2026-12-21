@@ -120,6 +120,7 @@ const decodeOAuthError = Schema.decodeUnknownSync(OAuthError);
 
 export const makeCodexChatGptAuth = Effect.fn("makeCodexChatGptAuth")(function* (options: {
   readonly instanceId: ProviderInstanceId;
+  readonly agentName?: string;
   readonly discoveryUrl?: string;
   readonly resource?: string;
   readonly defaultReturnUrl?: string;
@@ -634,7 +635,7 @@ export const makeCodexChatGptAuth = Effect.fn("makeCodexChatGptAuth")(function* 
               ? { prompt: "consent" }
               : {}),
           }
-        : { agent_name_hint: "T3 Code" }),
+        : { agent_name_hint: options.agentName ?? "T3 Code" }),
       ext_agent_host_id: hostId,
       response_type: "code",
       redirect_uri: redirectUri,

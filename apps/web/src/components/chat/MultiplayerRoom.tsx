@@ -1,3 +1,4 @@
+import { PrivateRoomCodex } from "./PrivateRoomCodex";
 import { useClientSettings } from "../../hooks/useSettings";
 import { useProjectRoom } from "./projectRooms";
 import { savedLinks, storeLink, type SavedLink } from "./roomRelay";
@@ -31,6 +32,7 @@ const decode = Schema.decodeUnknownOption(json);
 type Room = FileSystemDirectoryHandle & { values(): AsyncIterable<FileSystemHandle> };
 type Picker = { showDirectoryPicker?: (options: { mode: "readwrite" }) => Promise<Room> };
 type Props = {
+  codexEnvironment?: import("@t3tools/contracts").EnvironmentId;
   videoWorkspace?: import("./agentVideo").VideoWorkspace | undefined;
   projectKey?: string;
   importProject?: ImportProject | undefined;
@@ -60,6 +62,7 @@ async function readRoom(room: Room, cache: Map<string, Entry>) {
 }
 
 export function MultiplayerRoom({
+  codexEnvironment,
   videoWorkspace,
   projectKey,
   importProject,
@@ -247,7 +250,7 @@ export function MultiplayerRoom({
               {connected ? gt`Direct chat` : (room?.name ?? gt`Multiplayer`)}
             </DialogTitle>
             <DialogDescription>
-              {gt`Strict multiplayer. Local agents are disabled. Names are unverified.`}
+              {gt`Strict multiplayer. Only you can ask your private Codex. Names are unverified.`}
             </DialogDescription>
           </DialogHeader>
           <DialogPanel>
@@ -504,6 +507,13 @@ export function MultiplayerRoom({
                         setShared(name);
                       }}
                       remote={remote}
+                    />
+                  )}
+                  {codexEnvironment && !room && !session.viewer && session.count >= 2 && (
+                    <PrivateRoomCodex
+                      environmentId={codexEnvironment}
+                      draftBusy={draft.length > 0 || busy}
+                      review={setDraft}
                     />
                   )}
                   {(room || !session.viewer) && (

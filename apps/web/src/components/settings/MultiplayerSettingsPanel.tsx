@@ -38,7 +38,7 @@ export function MultiplayerSettingsPanel() {
       <SettingsSection
         id="multiplayer-defaults"
         title={gt`Multiplayer`}
-        description={gt`Rooms require strict mode. Agent providers are disabled on the local server in this mode.`}
+        description={gt`Strict rooms block shared agent access. Private Codex is optional on desktop.`}
       >
         <SettingsRow
           title={gt`Display name`}

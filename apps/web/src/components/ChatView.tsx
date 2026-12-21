@@ -4152,6 +4152,7 @@ export default function ChatView(props: ChatViewProps) {
             {inlineRightPanelOwnsTitleBar ? threadPanelHeaderControl : null}
             {strictRoom && (
               <MultiplayerRoom
+                codexEnvironment={environmentId}
                 projectKey={JSON.stringify([activeThread.environmentId, activeThread.projectId])}
                 importProject={canCreate && canWrite ? importProject : undefined}
                 key={routeThreadKey}

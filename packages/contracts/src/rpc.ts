@@ -145,6 +145,7 @@ import {
   AgentSessionScanResult,
   AgentSessionScanError,
 } from "./agentSessions.ts";
+import { RoomCodexInput, RoomCodexResult, RoomCodexError } from "./roomCodex.ts";
 import { T3ImportInput, T3ImportResult, T3ImportError } from "./t3Import.ts";
 import {
   AssetAccessError,
@@ -565,6 +566,7 @@ export const WS_METHODS = {
   workspaceLayoutCommands: "workspace.layoutCommands",
   workspaceApproveLayoutCommands: "workspace.approveLayoutCommands",
   filesystemGetMetadata: "filesystem.getMetadata",
+  roomCodex: "tInfinity.roomCodex",
   t3Import: "tInfinity.importT3",
   agentSessionsScan: "agentSessions.scan",
   agentSessionsImport: "agentSessions.import",
@@ -1956,6 +1958,11 @@ const WsWorkspaceApproveLayoutCommandsRpc = Rpc.make(WS_METHODS.workspaceApprove
   error: Schema.Union([TaskFolderError, EnvironmentAuthorizationError]),
 });
 
+const WsRoomCodexRpc = Rpc.make(WS_METHODS.roomCodex, {
+  payload: RoomCodexInput,
+  success: RoomCodexResult,
+  error: Schema.Union([RoomCodexError, EnvironmentAuthorizationError]),
+});
 const WsT3ImportRpc = Rpc.make(WS_METHODS.t3Import, {
   payload: T3ImportInput,
   success: T3ImportResult,
@@ -2973,6 +2980,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsWorkspaceLayoutCommandsRpc,
   WsWorkspaceApproveLayoutCommandsRpc,
   WsFilesystemGetMetadataRpc,
+  WsRoomCodexRpc,
   WsT3ImportRpc,
   WsAgentSessionsScanRpc,
   WsAgentSessionsImportRpc,

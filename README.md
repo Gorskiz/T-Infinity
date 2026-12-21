@@ -8,7 +8,7 @@
   <a href="https://github.com/pingdotgg/t3code">Upstream T3 Code</a>
 </p>
 
-**Strict multiplayer is the default in this source tree.** Chat with teammates, share selected files and request manual renders. The local server blocks agent providers. Both people must use the updated build. Earlier installers do not include this protection.
+**Strict multiplayer is the default in this source tree.** Chat with teammates, share selected files and request manual renders. Shared agents remain blocked. Desktop users can opt into [Private Codex](./docs/user/multiplayer.md#private-codex) using their own eligible ChatGPT plan. Both people must use the updated build. Earlier installers do not include this protection.
 
 ## Install T-Infinity
 

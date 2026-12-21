@@ -6,6 +6,11 @@ import {
 
 import { connectionAtomRuntime } from "../connection/runtime";
 
+export const roomCodex = createEnvironmentRpcCommand(connectionAtomRuntime, {
+  label: "environment-data:t-infinity:room-codex",
+  tag: WS_METHODS.roomCodex,
+});
+
 export const importT3 = createEnvironmentRpcCommand(connectionAtomRuntime, {
   label: "environment-data:t-infinity:import",
   tag: WS_METHODS.t3Import,
