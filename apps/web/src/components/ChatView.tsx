@@ -310,7 +310,6 @@ import { revisionedQuery } from "@t3tools/client-runtime/state/revisionedQuery";
 import { useEnvironmentScope } from "~/state/session";
 import { primaryServerKeybindingsAtom, providersIgnoringCheckedAtAtom } from "../state/server";
 import { holdBrowserTraceUploads } from "../state/browserTraceUpload";
-import { videoWorkspaceFiles } from "../lib/videoWorkspaceFiles";
 import { projectEnvironment } from "../state/projects";
 import { waitForProject } from "../state/entities";
 import type { ImportProject } from "./chat/projectLink";
@@ -620,9 +619,6 @@ export default function ChatView(props: ChatViewProps) {
     parentPanel?.hostRef ?? null,
     selectShellWorktreePath,
   );
-  const canRequestMedia = useAtomValue(
-    projectEnvironment.mediaTicket.permissionAtom(environmentId),
-  );
   const canOperateThread = useEnvironmentScope(environmentId, AuthOrchestrationOperateScope);
   const canOperateTerminal = useEnvironmentScope(environmentId, AuthTerminalOperateScope);
   const draftId = routeKind === "draft" ? props.draftId : null;
@@ -718,7 +714,6 @@ export default function ChatView(props: ChatViewProps) {
           lastVisitedAt: fallbackLastVisitedAt,
         });
   const promptRef = useRef("");
-  const shareNextTurn = useRef<((messageId: string) => void) | null>(null);
   const localComposerRef = useRef<ChatComposerHandle | null>(null);
   const composerRef = useComposerHandleContext() ?? localComposerRef;
   const queuedRunEdit = useQueuedRunEdit({
@@ -1608,6 +1603,7 @@ export default function ChatView(props: ChatViewProps) {
   const serverConfig = activeThread
     ? (activeEnvironment?.serverConfig ?? null)
     : (primaryEnvironment?.serverConfig ?? null);
+  const strictRoom = localId === environmentId && serverConfig?.strictMultiplayer === true;
   const providerEnvironmentId = (activeThread ? activeEnvironment : primaryEnvironment)
     ?.environmentId;
   const gitCwd = activeProject
@@ -3602,7 +3598,6 @@ export default function ChatView(props: ChatViewProps) {
     setThreadError,
   });
   const { onSend, captureDetachedSend } = useComposerSend({
-    shareNextTurn,
     environmentId,
     workspaceMissing: missingWorkspace !== null,
     routeThreadKey,
@@ -4155,57 +4150,15 @@ export default function ChatView(props: ChatViewProps) {
             ) : null}
             {!rightPanelControlsAtRoot && !rightPanelControlsInPanel ? panelLayoutControls : null}
             {inlineRightPanelOwnsTitleBar ? threadPanelHeaderControl : null}
-            <MultiplayerRoom
-              videoWorkspace={
-                localId === environmentId && canOperateThread && canRequestMedia && isServerThread
-                  ? {
-                      ...videoWorkspaceFiles(environmentId, activeThread.id),
-                      stage: async (sheet, prompt) => {
-                        const composer = composerRef.current;
-                        if (
-                          !composer ||
-                          !composer.acceptsNewAttachments ||
-                          currentRouteThreadKeyRef.current !== routeThreadKey
-                        )
-                          return false;
-                        const key = composer.getAttachmentTargetKey();
-                        if (
-                          !(await composer.attachFilesToThread(routeThreadRef, [sheet], {
-                            reservedDraftKey: key,
-                            focus: false,
-                          }))
-                        )
-                          return false;
-                        return (
-                          currentRouteThreadKeyRef.current === routeThreadKey &&
-                          composerRef.current?.getAttachmentTargetKey() === key &&
-                          composerRef.current.insertTextAtEnd(prompt, {
-                            ensureLeadingBoundary: true,
-                          })
-                        );
-                      },
-                    }
-                  : undefined
-              }
-              projectKey={JSON.stringify([activeThread.environmentId, activeThread.projectId])}
-              importProject={
-                localId === environmentId && canCreate && canWrite ? importProject : undefined
-              }
-              key={routeThreadKey}
-              latestReply={() =>
-                serverProjection?.messages.findLast((message) => message.role === "assistant")
-                  ?.text ?? ""
-              }
-              onQuote={
-                activeThread.environmentId ===
-                (hostEnvironmentId ?? primaryEnvironment?.environmentId)
-                  ? (quote) =>
-                      composerRef.current?.insertTextAtEnd(quote, {
-                        ensureLeadingBoundary: true,
-                      }) ?? false
-                  : undefined
-              }
-            />
+            {strictRoom && (
+              <MultiplayerRoom
+                projectKey={JSON.stringify([activeThread.environmentId, activeThread.projectId])}
+                importProject={canCreate && canWrite ? importProject : undefined}
+                key={routeThreadKey}
+                latestReply={() => ""}
+                onQuote={undefined}
+              />
+            )}
             <ChatHeader
               activeThreadEnvironmentId={activeThread.environmentId}
               activeThreadId={activeThread.id}
@@ -4459,30 +4412,21 @@ export default function ChatView(props: ChatViewProps) {
                     }
                   >
                     <ChildThreadApprovals threadRef={activeThreadRef} />
-                    <SharedConversation
-                      shareNextTurn={shareNextTurn}
-                      archive={
-                        localId === environmentId && canOperateThread && isServerThread
-                          ? { environmentId, projectId: activeThread.projectId }
-                          : undefined
-                      }
-                      key={routeThreadKey}
-                      projectKey={JSON.stringify([
-                        activeThread.environmentId,
-                        activeThread.projectId,
-                      ])}
-                      projection={
-                        localId === environmentId && canOperateThread ? serverProjection : null
-                      }
-                      quote={
-                        localId === environmentId && canOperateThread
-                          ? (text) =>
-                              composerRef.current?.insertTextAtEnd(text, {
-                                ensureLeadingBoundary: true,
-                              }) ?? false
-                          : undefined
-                      }
-                    />
+                    {strictRoom && (
+                      <SharedConversation
+                        archive={
+                          canOperateThread && isServerThread
+                            ? { environmentId, projectId: activeThread.projectId }
+                            : undefined
+                        }
+                        key={routeThreadKey}
+                        projectKey={JSON.stringify([
+                          activeThread.environmentId,
+                          activeThread.projectId,
+                        ])}
+                        projection={null}
+                      />
+                    )}
                     <div className="relative">
                       <ComposerSurface.Shell contextRow={showComposerContextStrip}>
                         <ComposerSurface.Host

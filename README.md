@@ -1,6 +1,6 @@
 <h1 align="center">T-Infinity</h1>
 
-<p align="center"><strong>Multiplayer T3 Code. Everyone brings their own subscription.</strong></p>
+<p align="center"><strong>Multiplayer T3 Code. Chat and share files without signing in to an agent.</strong></p>
 
 <p align="center">
   <a href="#install-t-infinity">Install</a> ·
@@ -8,9 +8,7 @@
   <a href="https://github.com/pingdotgg/t3code">Upstream T3 Code</a>
 </p>
 
-![You and a friend each use your own agent and subscription. Only the turns you choose to share appear in the room.](./docs/user/multiplayer.svg)
-
-You ask Codex to find a bug. Your friend watches the answer stream in, quotes it, and asks Claude to write a regression test. **Your prompt uses your account. Theirs uses theirs.** Chatting in the room alone never calls a model.
+**Strict multiplayer is the default in this source tree.** Chat with teammates, share selected files and request manual renders. The local server blocks agent providers. Both people must use the updated build. Earlier installers do not include this protection.
 
 ## Install T-Infinity
 
@@ -43,19 +41,17 @@ Keep the terminal open. Open your own pairing URL in Chrome or Edge. **Keep that
 
 ## Start a room
 
-Sign in to your own agent on each computer. To invite a friend, open a project and a thread, then select **Multiplayer** in the chat header.
+To invite a friend, open a project and a thread, then select **Multiplayer** in the chat header.
 
 1. **You** select **Create invite** and send the code privately to your friend.
 2. **Your friend** pastes it into **Paste invite**, selects **Join room**, and sends back the reply code.
 3. **You** paste the reply and select **Connect**. Look for **Participants (2)**.
 
-## Share your first turn
+## Share a message
 
-In **Shared conversation** above the composer, check **Share my next prompt and live reply with everyone**, then send a prompt. Sharing resets after one turn. **Stop sharing turn** lets your agent finish privately.
+Open **Multiplayer**, type a message and select **Post to room**. Use a disposable project for your first test. Keep agent-host pairing links private.
 
-Your friend can select **Quote in draft**, add a question, and send it to their own agent. Sharing a turn includes the prompt and reply text. Attachments, tool events, and private thread history stay out.
-
-[Import T3 chats and settings](./docs/user/multiplayer.md#bring-over-your-t3-code-setup) ? [Connection help](./docs/user/multiplayer.md#direct-invite) · [Share files](./docs/user/multiplayer.md#share-a-project-in-direct-chat) · [Edit video together](./docs/user/multiplayer.md#edit-a-shared-video-with-your-session-agent) · [Terminal rooms](./docs/user/multiplayer.md#join-from-the-terminal)
+[Import T3 chats and settings](./docs/user/multiplayer.md#bring-over-your-t3-code-setup) ? [Connection help](./docs/user/multiplayer.md#direct-invite) · [Share files](./docs/user/multiplayer.md#share-a-project-in-direct-chat) · [Edit video together](./docs/user/multiplayer.md#edit-and-render-a-shared-video-manually) · [Terminal rooms](./docs/user/multiplayer.md#join-from-the-terminal)
 
 ---
 

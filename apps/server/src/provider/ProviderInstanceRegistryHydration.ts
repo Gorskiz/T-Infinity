@@ -86,6 +86,11 @@ export const deriveProviderInstanceConfigMap = (
   return merged as ProviderInstanceConfigMap;
 };
 
+export const multiplayerProviderBlock = (env: NodeJS.ProcessEnv) =>
+  env.T_INFINITY_MODE === "private"
+    ? undefined
+    : "T-Infinity strict multiplayer disables all agent providers.";
+
 const DEV_REPLAY_INSTANCE_ID = ProviderInstanceId.make("devReplay");
 
 /**
@@ -179,9 +184,11 @@ export const layer: Layer.Layer<
 > = Layer.unwrap(
   Effect.gen(function* () {
     const serverSettings = yield* Settings.ServerSettingsService;
-    yield* seedDevReplayInstance().pipe(
-      Effect.catchCause((cause) => Effect.logWarning("Dev replay agent unavailable", cause)),
-    );
+    const block = multiplayerProviderBlock(yield* HostProcess.Environment);
+    if (!block)
+      yield* seedDevReplayInstance().pipe(
+        Effect.catchCause((cause) => Effect.logWarning("Dev replay agent unavailable", cause)),
+      );
     // Subscribe before the seed read so saves during registry construction are queued.
     const settingsChanges = yield* serverSettings.subscribeChanges;
     const initialSettings: ServerSettings | undefined = yield* serverSettings.getSettings.pipe(
@@ -203,7 +210,7 @@ export const layer: Layer.Layer<
       drivers: BUILT_IN_DRIVERS,
       configMap: initialConfigMap,
       blockedReason: (driver) =>
-        ManagedProviders.disallowedDriverReason(serverSettings.managedPolicy, driver),
+        block ?? ManagedProviders.disallowedDriverReason(serverSettings.managedPolicy, driver),
     }).pipe(
       Layer.provide(ProviderOrchestrationAdapterInfrastructure.layer),
       Layer.provide(AcpRegistrySupport.layerFromHost),

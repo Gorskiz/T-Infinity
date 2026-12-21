@@ -619,3 +619,57 @@ it("streams only reviewed turns to the other composer and stops without dispatch
   await open(0);
   await click("Leave room");
 });
+
+it("keeps two strict participants in chat without agent controls", async () => {
+  await using screen = await render(
+    <>
+      {["strict-owner", "strict-guest"].map((key) => (
+        <MultiplayerRoom key={key} projectKey={key} latestReply={() => ""} onQuote={undefined} />
+      ))}
+      <SharedConversation projectKey="strict-owner" projection={null} />
+      <SharedConversation projectKey="strict-guest" projection={null} />
+    </>,
+  );
+  const open = (i: number) => screen.getByRole("button", { name: "Multiplayer" }).nth(i).click();
+  const field = (name: string) => page.getByRole("textbox", { name });
+  const click = (name: string) => page.getByRole("button", { name, exact: true }).click();
+  async function code() {
+    const box = field("Connection code");
+    await expect.element(box).toBeVisible();
+    return (box.element() as HTMLTextAreaElement).value;
+  }
+  await open(0);
+  await click("Create invite");
+  const invite = await code();
+  await userEvent.keyboard("{Escape}");
+  await open(1);
+  await field("Paste invite").fill(invite);
+  await click("Join room");
+  const reply = await code();
+  await userEvent.keyboard("{Escape}");
+  await open(0);
+  await field("Paste reply").fill(reply);
+  await click("Connect");
+  await expect.element(page.getByText("Participants (2)")).toBeVisible();
+  await userEvent.keyboard("{Escape}");
+
+  await open(1);
+  await field("Display name").fill("Bob");
+  await field("Message the room").fill("/ask private provider");
+  await click("Post to room");
+  await userEvent.keyboard("{Escape}");
+  await open(0);
+  await expect
+    .element(page.getByText("/ask private provider", { exact: true }).first())
+    .toBeVisible();
+  for (const name of [
+    "Review latest reply",
+    "Review latest turn",
+    "Quote in draft",
+    "Quote recent conversation in draft",
+    "Share my next prompt and live reply with everyone",
+  ]) {
+    await expect.element(page.getByText(name, { exact: true })).not.toBeInTheDocument();
+  }
+  await click("Leave room");
+});

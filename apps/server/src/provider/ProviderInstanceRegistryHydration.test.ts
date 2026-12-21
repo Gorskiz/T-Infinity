@@ -17,8 +17,15 @@ import { ServerSettingsService } from "../serverSettings.ts";
 import {
   deriveProviderInstanceConfigMap,
   layerSettingsWatcher,
+  multiplayerProviderBlock,
 } from "./ProviderInstanceRegistryHydration.ts";
 import { ProviderInstanceRegistryMutator } from "./ProviderInstanceRegistryMutator.ts";
+
+it("only enables private agents with an explicit private startup mode", () => {
+  expect(multiplayerProviderBlock({})).toBeDefined();
+  expect(multiplayerProviderBlock({ T_INFINITY_MODE: "PRIVATE" })).toBeDefined();
+  expect(multiplayerProviderBlock({ T_INFINITY_MODE: "private" })).toBeUndefined();
+});
 
 const projectId = ProjectId.make("project-a");
 const instanceId = ProviderInstanceId.make("codex_work");

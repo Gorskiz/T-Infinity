@@ -247,9 +247,7 @@ export function MultiplayerRoom({
               {connected ? gt`Direct chat` : (room?.name ?? gt`Multiplayer`)}
             </DialogTitle>
             <DialogDescription>
-              {connected
-                ? gt`Names are unverified. Incoming messages never run an agent.`
-                : gt`Only posts are shared. Names are unverified. Incoming messages never run an agent.`}
+              {gt`Strict multiplayer. Local agents are disabled. Names are unverified.`}
             </DialogDescription>
           </DialogHeader>
           <DialogPanel>

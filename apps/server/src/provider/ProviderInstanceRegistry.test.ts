@@ -1,3 +1,4 @@
+import { multiplayerProviderBlock } from "./ProviderInstanceRegistryHydration.ts";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as CodexInstallation from "./CodexInstallation.ts";
 import * as CodexManagedTokenBroker from "./CodexManagedTokenBroker.ts";
@@ -378,6 +379,29 @@ describe("ProviderInstanceRegistry — multi-instance codex slice", () => {
         [instanceId]: { ...entry, config: makeCodexConfig({ customModels: ["next"] }) },
       });
       yield* Fiber.join(retiredFiber);
+    }).pipe(Effect.provide(layerTest)),
+  );
+
+  it.effect("strict rooms block providers at startup and after a settings reload", () =>
+    Effect.gen(function* () {
+      const owner = ProviderInstanceId.make("codex");
+      const added = ProviderInstanceId.make("second");
+      const entry = { driver: ProviderDriverKind.make("codex"), enabled: true };
+      const { registry, mutator } = yield* makeProviderInstanceRegistry({
+        drivers: [CodexDriver],
+        configMap: { [owner]: entry },
+        blockedReason: () => multiplayerProviderBlock({}),
+      });
+      expect(yield* registry.getInstance(owner)).toBeUndefined();
+      yield* mutator.reconcile({
+        [owner]: entry,
+        [added]: { driver: ProviderDriverKind.make("claudeAgent"), enabled: true },
+      });
+      expect(yield* registry.getInstance(added)).toBeUndefined();
+      expect((yield* registry.listUnavailable).map((x) => x.unavailableReason)).toEqual([
+        multiplayerProviderBlock({}),
+        multiplayerProviderBlock({}),
+      ]);
     }).pipe(Effect.provide(layerTest)),
   );
 

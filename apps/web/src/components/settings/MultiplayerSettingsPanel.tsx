@@ -38,7 +38,7 @@ export function MultiplayerSettingsPanel() {
       <SettingsSection
         id="multiplayer-defaults"
         title={gt`Multiplayer`}
-        description={gt`Defaults for new rooms on this device. Existing connections keep their current permissions. Each participant uses their own agent account.`}
+        description={gt`Rooms require strict mode. Agent providers are disabled on the local server in this mode.`}
       >
         <SettingsRow
           title={gt`Display name`}

@@ -1,6 +1,6 @@
 # T-Infinity multiplayer guide
 
-[Quick start](../../README.md) · [Direct invite](#direct-invite) · [Shared conversation](#work-with-your-own-agents-in-one-conversation) · [File sync](#two-way-sync) · [Terminal](#join-from-the-terminal)
+[Quick start](../../README.md) · [Direct invite](#direct-invite) · [Shared conversation](#strict-multiplayer) · [File sync](#two-way-sync) · [Terminal](#join-from-the-terminal)
 
 ## Windows desktop app
 
@@ -36,7 +36,7 @@ cd T-Infinity
 
 For later sessions, double-click **Start T-Infinity.cmd**. It installs the pinned tools locally and uses a separate profile under `.t3/multiplayer-dev`. Keep the terminal open. On other platforms, follow [development setup](../operations/00_development.md) in this fork and run `vp run dev --no-seed --home-dir .t3/multiplayer-dev`.
 
-Open **your own** terminal's pairing URL in Chrome or Edge. Keep that URL private. Each person opens a local project and thread, then selects **Multiplayer** in the chat header. The projects can have different names and paths. Use your own provider login when sending a prompt.
+Open **your own** terminal's pairing URL in Chrome or Edge. Keep that URL private. Each person opens a local project and thread, then selects **Multiplayer** in the chat header. The projects can have different names and paths.
 
 ### Direct invite
 
@@ -65,13 +65,13 @@ After the first invite, select the participant. Both people open **Saved connect
 
 With the relay running, dropped connections retry automatically. After leaving or restarting, both people select **Reconnect**. The original certificate and host-assigned role apply. Files and sync require fresh approval. **Forget** disconnects and removes the local pairing. Removing a member forgets their pairing on the host. If a certificate expires or you change browser or origin, forget the old connection and exchange fresh codes.
 
-### Work with your own agents in one conversation
+### Strict multiplayer
 
-Update every participant to the same version before exchanging codes. In a connected project, expand **Shared conversation** above the composer. In an existing local thread, check **Share my next prompt and live reply with everyone** before sending. This applies once to an acknowledged foreground turn. You can also send privately and share afterward. Select **Review latest turn**, inspect the text, then **Share this turn**. You can do this while the agent is answering. Multiple people can share different replies at once.
+Both people must run a build with strict mode. Check for **Strict multiplayer** in the room before exchanging codes. Earlier releases can still publish AI turns. Use a new project outside your normal agent workspaces and keep two-way sync off until you trust the files.
 
-Sharing covers one prompt and its assistant text. It excludes attachment files, tool events and other turns. Check for sensitive details in the text itself. New reply text is shared automatically until the turn ends, you stop sharing or you switch threads. **Stop sharing turn** leaves your local agent running. Prompts over 8,192 characters cannot be shared. Long replies are truncated. Anyone joining during a live reply may see the full text of that turn on the next update.
+The local server blocks all registered agent providers from startup, including after a provider settings change. Messages stay in the room. Review anything you choose to copy manually. For private work, use your separate T3 Code app. Developers can start a separate server with `T_INFINITY_MODE=private` and a different data directory. That server has no room controls. Never point private mode at a multiplayer profile with queued work.
 
-Use **Quote in draft** for one post or **Quote recent conversation in draft** for up to eight recent posts. Check the draft before sending. Only you can send it to your agent. This is a shared feed across local threads. Provider sessions and their private context stay separate. Closing the host window ends the live room. In an existing local thread, **Load and save history on this server** restores up to 80 posts from the same host and saves further updates for this connection. The archive is available to people with project read access on that server. It is never broadcast to new arrivals. **Stop saving** keeps the archive. **Delete saved history** removes it. Deleting a project also clears its archive.
+This restriction does not disable shell commands, external tools or other servers. Never give teammates a T3 pairing link, terminal access or keys. Do not connect an agent-enabled environment for a chat-only test.
 
 ### Share a project in direct chat
 
@@ -81,15 +81,9 @@ Either side of an editor connection can select **Share project folder** in Chrom
 
 The other person selects **Browse files**. Opening a directory lists its contents. Clicking a file requests its first 32 KB for text preview. **Save as** streams the selected file to a locally chosen destination. Transfers request up to eight chunks at once. Select an MP4, WebM, M4V or MOV file to open the video player. It requests ranges from the other machine as you play or seek, without saving the whole file. Playback requires a supported browser codec and service workers on localhost or HTTPS. If the file changes, reopen it. Keep the dialog open while saving. **Refresh** requests the current directory again.
 
-To work with your own agent, open a thread on your own machine, connect to the room and check the files you trust. Selections carry across subfolders. Choose **Add as project**. T-Infinity creates a new project in your sidebar with the selected files under `shared/`. Open a thread there to use your configured provider. The room remains in the original project. Your project remains editable offline and changes stay on your machine. Each import creates a separate project. Both clients and your server need the updated fork. Imports support 100 files, 4 MiB each and 16 MiB total. Use **Save as** for larger footage.
+Open a thread on your own machine, connect to the room and check the files you trust. Selections carry across subfolders. Choose **Add as project**. T-Infinity creates a new project in your sidebar with the selected files under `shared/`. The room remains in the original project. Your project remains editable offline and changes stay on your machine. Each import creates a separate project. Both clients and your server need the updated fork. Imports support 100 files, 4 MiB each and 16 MiB total. Use **Save as** for larger footage.
 
 **Stop sharing** revokes access for future reads. The peer may keep data already received. Hidden entries, dependencies and some common credential filenames are filtered, but ordinary files may contain secrets. Check all subfolders before sharing. Access does not include a remote shell, an agent, a writable mount or automatic project sync.
-
-### Edit a shared video with your session agent
-
-Open the streamed clip from a local project thread and choose **Edit with agent**. Keep the player open while it samples nine frames. T-Infinity attaches a timestamped contact sheet and render instructions to your draft. Add a brief such as “Make a muted vertical cut of the product reveal from 12 to 20 seconds.” Review and send it to your own agent. Your provider receives the sampled images and prompt. The agent sees stills, without audio or continuous motion.
-
-Use a vision-capable agent with T3 tools in an existing local thread. The agent can call `t3_media_status` and `t3_media_request_render` with a ten-minute ticket bound to this thread. The ticket authorizes one edit request. Retrying the same request does not create a second job. The footage owner must approve. Keep the room connected. Ask your agent to check status again if its turn finished before approval.
 
 ### Edit and render a shared video manually
 
@@ -119,8 +113,6 @@ If sync pauses, keep both versions, compare and reconcile them manually, then se
 
 Choose the same private synced folder as your teammate. Enter a display name and post a message. The open room follows the latest 80 posts. Rejoin after changing threads or reloading.
 
-**Review latest reply** copies a short assistant response into the room editor for you to edit before posting. **Quote in draft** inserts a room message into the current local composer. Review the draft and selected provider before sending. Room messages never start an agent.
-
 ## Join from the terminal
 
 Open the T-Infinity checkout in your own T3 terminal. Both people need a local checkout, the Node version pinned in [package.json](../../package.json), and [Vite+](https://viteplus.dev/). Run `vp i` once in each checkout.
@@ -133,19 +125,12 @@ node scripts/multiplayer.ts join --room "Z:\Team\Edit" --author Alice
 
 Your teammate runs the command with their own name and folder path. To try it alone, open two terminals and use the same folder with different names.
 
-| Type in the room                       | Result                                                                          |
-| -------------------------------------- | ------------------------------------------------------------------------------- |
-| Any ordinary message                   | Post it to the room without calling a model                                     |
-| `/ask Suggest three titles`            | Run your local Codex with just that request and share the prompt and reply      |
-| `/context Which title fits our brief?` | Include up to 12 recent entries, capped at 24,000 characters, with your request |
-| `/quit`                                | Leave the room                                                                  |
-
-Sign in to Codex separately on each machine before using the AI commands. Use `--codex` with an absolute path to a native executable if needed. Requests run in a temporary directory with a read-only sandbox. They have no project folder attached. If the runner fails, the request stays out of the room. Incoming messages never launch a runner.
+Type a message to post or `/quit` to leave. Agent commands are disabled.
 
 To read without posting, substitute `watch` or `history` for `join` and omit `--author`. Watch refreshes every second. Folder sync adds its own delay.
 
 ## Trust and limitations
 
-Folder rooms rely on folder permissions. Messages are plaintext. Everyone with write access can change history or impersonate a display name. Use only with trusted teammates. Review the conversation before using `/context`, which sends recent messages to your provider. Revoke access through the folder owner. Copies already synced may remain.
+Folder rooms rely on folder permissions. Messages are plaintext. Everyone with write access can change history or impersonate a display name. Use only with trusted teammates. Revoke access through the folder owner. Copies already synced may remain.
 
 Existing T3 remote controls are unchanged. Do not pair someone to your agent host for this feature. Room invites never grant access to another person’s provider session. Text edits sync on save. There is no character-by-character collaborative editor.
